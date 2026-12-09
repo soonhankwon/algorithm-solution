@@ -12,12 +12,15 @@ public class Main {
 
         int n = inputs[0];
         int k = inputs[1];
-        int count = 0, answer = 0;
+        int count = 0;
+        int answer = 0;
         for(int i = 1; i <= n; i++) {
-            if(n % i == 0) count++;
-            if(count == k) {
-                answer = i;
-                break;
+            if(n % i == 0) {
+                count++;
+                if(count == k) {
+                    answer = i;
+                    break;
+                }
             }
         }
         System.out.println(answer);
