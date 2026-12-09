@@ -6,6 +6,7 @@ import java.util.Arrays;
 public class Main {
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringBuilder sb = new StringBuilder();
         while(true) {
             int[] inputs = Arrays.stream(br.readLine().split(" "))
                     .mapToInt(Integer::parseInt)
@@ -17,13 +18,14 @@ public class Main {
             if(num0 == 0 && num1 == 0) break;
 
             if(num1 % num0 == 0) {
-                System.out.println("factor");
+                sb.append("factor").append("\n");
             } else if(num0 % num1 == 0) {
-                System.out.println("multiple");
+                sb.append("multiple").append("\n");
             } else {
-                System.out.println("neither");
+                sb.append("neither").append("\n");
             }
         }
+        System.out.println(sb);
         br.close();
     }
 }
