@@ -12,24 +12,31 @@ public class Main {
             int n = Integer.parseInt(br.readLine());
             if(n == -1) break;
 
-            List<Integer> list = new ArrayList<>();
+            List<Integer> small = new ArrayList<>();
+            List<Integer> large = new ArrayList<>();
             int sum = 1;
-            for(int i = 2; i <= (n / 2); i++) {
+            for(int i = 2; i * i <= n; i++) {
                 if(n % i == 0) {
-                    list.add(i);
+                    small.add(i);
                     sum += i;
-                }
-            }
-            if(sum == n) {
-                sb.append(n).append(" = 1 + ");
-                int size = list.size();
-                for(int i = 0; i < size; i++) {
-                    if(i == size - 1) {
-                        sb.append(list.get(i)).append('\n');
-                    } else {
-                        sb.append(list.get(i)).append(" + ");
+
+                    int pair = n / i;
+                    if(i != pair) {
+                        large.add(pair);
+                        sum += pair;
                     }
                 }
+                if(sum > n) break;
+            }
+            if(sum == n) {
+                sb.append(n).append(" = 1");
+                for (Integer d : small) {
+                    sb.append(" + ").append(d);
+                }
+                for(int i = large.size() - 1; i >= 0; i--) {
+                    sb.append(" + ").append(large.get(i));
+                }
+                sb.append("\n");
             } else {
                 sb.append(n).append(" is NOT perfect.\n");
             }
