@@ -15,7 +15,7 @@ public class Main {
         isPrime[0] = false;
         isPrime[1] = false;
 
-        for(int i = 2; Math.pow(i, 2) <= n; i++) {
+        for(int i = 2; i * i <= n; i++) {
             if(isPrime[i]) {
                 for(int j = i * i; j <= n; j += i) {
                     isPrime[j] = false;
@@ -23,11 +23,11 @@ public class Main {
             }
         }
 
-        int min = Integer.MAX_VALUE;
+        int min = 0;
         int sum = 0;
         for(int i = m; i <= n ; i++) {
             if(isPrime[i]) {
-                min = Math.min(min, i);
+                if(min == 0) min = i;
                 sum += i;
             }
         }
