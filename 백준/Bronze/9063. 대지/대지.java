@@ -22,7 +22,7 @@ public class Main {
             y1 = Math.max(y1, inputs[1]);
         }
 
-        System.out.println(Math.abs(x1 - x0) * Math.abs(y1 - y0));
+        System.out.println((x1 - x0) * (y1 - y0));
         br.close();
     }
 }
